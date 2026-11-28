@@ -494,9 +494,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_BOOT_JARS += \
     WfdCommon
 
-# XperiaParts
-#PRODUCT_PACKAGES += \
-#    XperiaParts
+# XperiaParts (hardware/sony/XperiaParts); nodes are declared in vendor.prop
+$(call inherit-product, hardware/sony/XperiaParts/xperiaparts.mk)
 
 PRODUCT_BUILD_SUPER_PARTITION := false
 PRODUCT_USE_DYNAMIC_PARTITIONS := true

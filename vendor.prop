@@ -229,3 +229,8 @@ vendor.usb.use_ffs_mtp=0
 
 # Wifi
 
+# XperiaParts: touch stamina through the sec_ts command node (sec,stamina_mode_supported in the
+# DT; glove mode is not supported there). The OLED panel has no WLED, so no Ultra Dim.
+ro.vendor.xperiaparts.stamina.node=/sys/devices/virtual/sec/tsp/cmd
+ro.vendor.xperiaparts.stamina.on=stamina_enable,1
+ro.vendor.xperiaparts.stamina.off=stamina_enable,0
