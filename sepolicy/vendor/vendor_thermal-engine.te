@@ -1,0 +1,7 @@
+set_prop(thermal-engine, somc_thermal_prop)
+hwbinder_use(thermal-engine)
+binder_call(thermal-engine, hal_idd_default)
+get_prop(thermal-engine, hwservicemanager_prop)
+
+allow thermal-engine hal_idd_hwservice:hwservice_manager find;
+

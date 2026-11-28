@@ -1,0 +1,3 @@
+allow ueventd sony_camera_device:chr_file { create setattr };
+
+allow ueventd self:capability sys_nice;

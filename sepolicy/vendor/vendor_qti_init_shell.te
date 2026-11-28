@@ -1,0 +1,29 @@
+allow qti_init_shell proc_modules:file r_file_perms;
+
+allow qti_init_shell sysfs:file write;
+
+allow qti_init_shell vendor_data_file:dir create_dir_perms;
+allow qti_init_shell vendor_data_file:file create_file_perms;
+
+allow qti_init_shell vendor_file:file execute_no_trans;
+allow qti_init_shell vendor_file:system module_load;
+
+allow qti_init_shell sysfs_scsi_host:dir r_dir_perms;
+allow qti_init_shell sysfs_scsi_host:file rw_file_perms;
+
+allow qti_init_shell wcnss_service_exec:file execute_no_trans;
+
+get_prop(qti_init_shell, exported_system_prop)
+set_prop(qti_init_shell, ctl_default_prop)
+set_prop(qti_init_shell, ctl_qcrild_prop)
+
+allow qti_init_shell ctl_start_prop:property_service set;
+allow qti_init_shell ctl_stop_prop:property_service set;
+
+allow qti_init_shell configfs:dir r_dir_perms;
+allow qti_init_shell configfs:file rw_file_perms;
+
+# Core platform props are off-limits to vendor domains (Treble); stock has the same limit.
+dontaudit qti_init_shell default_prop:file r_file_perms;
+# dac_override is neverallowed; post_boot's few writes to files it doesn't own fail on stock too.
+dontaudit qti_init_shell self:capability dac_override;
