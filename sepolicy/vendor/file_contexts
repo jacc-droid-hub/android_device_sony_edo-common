@@ -82,3 +82,6 @@
 # NFC devices
 /dev/pn553                                                u:object_r:nfc_device:s0
 
+
+# Sony A/B partitions the kona list lacks; the boot control HAL stats every A/B partition
+/dev/block/platform/soc/1d84000\.ufshc/by-name/(oem|rdimage|tzxfl|tzxflattest|xfl)_[ab]   u:object_r:custom_ab_block_device:s0
