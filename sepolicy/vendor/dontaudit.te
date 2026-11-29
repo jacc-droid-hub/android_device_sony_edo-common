@@ -1,7 +1,7 @@
-# Bug reports: df on /mnt/media_rw, the suspend HAL handed dumpstate's fd, and incidentd's
-# battery section. The report is complete without them.
+# Bug reports: df on /mnt/media_rw and incidentd's battery section. The report is complete
+# without them. (system_suspend using dumpstate's fd also shows up, but that type is private to
+# the platform policy, so vendor policy can't silence it.)
 dontaudit dumpstate mnt_media_rw_file:dir getattr;
-dontaudit system_suspend dumpstate:fd use;
 dontaudit incidentd sysfs_battery_supply:dir search;
 
 # vold's idle trim walks every mount, including /mnt/vendor/spunvm. Qualcomm's policy keeps
