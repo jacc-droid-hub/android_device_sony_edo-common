@@ -25,4 +25,8 @@
          config_screenBrightnessSettingMinimum=1 and Maximum=255 -->
     <integer name="def_screen_brightness">22</integer>
 
+    <!-- Faster animations by default: 0.5x window and transition animation scale -->
+    <fraction name="def_window_animation_scale">50%</fraction>
+    <fraction name="def_window_transition_scale">50%</fraction>
+
 </resources>
