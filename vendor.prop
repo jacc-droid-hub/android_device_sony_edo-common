@@ -234,3 +234,5 @@ vendor.usb.use_ffs_mtp=0
 ro.vendor.xperiaparts.stamina.node=/sys/devices/virtual/sec/tsp/cmd
 ro.vendor.xperiaparts.stamina.on=stamina_enable,1
 ro.vendor.xperiaparts.stamina.off=stamina_enable,0
+# Modem status only: Qualcomm's RIL picks the MCFG profile from the SIM (no Sony switcher)
+ro.vendor.xperiaparts.modem=qcom
