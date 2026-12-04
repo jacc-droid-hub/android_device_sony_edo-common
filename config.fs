@@ -22,6 +22,15 @@ value:2907
 [AID_VENDOR_FASTRPC]
 value:2908
 
+# Sony's SIM2 mode helper: writes sony_ext_uim_ctrl_type at late-fs, which arms the SIM2 detect
+# line. Android 10's fs_config has no odm/bin/* default, so without this it isn't executable,
+# init can't start it, SIM2 detect stays off and the modem's uim_2 task starves (SSR every ~7 min).
+[odm/bin/sony_ext_uim_ctrl]
+mode: 0755
+user: AID_ROOT
+group: AID_SHELL
+caps: 0
+
 [system/vendor/bin/cnd]
 mode: 0755
 user: AID_SYSTEM
