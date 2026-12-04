@@ -1420,8 +1420,6 @@ system/etc/permissions/qti_libpermissions.xml
 system/etc/permissions/qti_permissions.xml
 system/etc/sysconfig/qti_whitelist.xml
 vendor/bin/irsc_util
-# mlog_qmi_service: modem log forwarder, debug only
-#vendor/bin/mlog_qmi_service
 vendor/etc/sec_config
 vendor/lib/libdiag.so
 vendor/lib/libdsi_netctrl.so
@@ -2079,8 +2077,10 @@ vendor/lib64/vendor.somc.hardware.swiqi@1.0-impl.so
 vendor/lib64/vendor.somc.hardware.swiqi@1.0.so
 
 # Modem
-#vendor/bin/mlog_qmi_service
-#vendor/etc/init/mlog_qmi_service.rc
+# mlog_qmi_service: the modem's log QMI server. Not optional: without it the modem's SIM tasks
+# (uim_2, mmgsdi) starve, no SIM is ever seen and the SDX55 restarts every few minutes.
+vendor/bin/mlog_qmi_service
+vendor/etc/init/mlog_qmi_service.rc
 
 # WLAN
 vendor/etc/wifi/WCNSS_qcom_cfg.ini
