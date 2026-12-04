@@ -85,3 +85,7 @@
 
 # Sony A/B partitions the kona list lacks; the boot control HAL stats every A/B partition
 /dev/block/platform/soc/1d84000\.ufshc/by-name/(oem|rdimage|tzxfl|tzxflattest|xfl)_[ab]   u:object_r:custom_ab_block_device:s0
+
+# Sony nv_updater
+/(vendor|system/vendor)/bin/nv_updater                              u:object_r:nv_updater_exec:s0
+/data/vendor/misc/nvconfig(/.*)?                                    u:object_r:nvconfig_file:s0

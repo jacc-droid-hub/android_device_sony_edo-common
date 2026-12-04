@@ -2081,6 +2081,11 @@ vendor/lib64/vendor.somc.hardware.swiqi@1.0.so
 # (uim_2, mmgsdi) starve, no SIM is ever seen and the SDX55 restarts every few minutes.
 vendor/bin/mlog_qmi_service
 vendor/etc/init/mlog_qmi_service.rc
+# nv_updater: at boot, writes the firmware's Sony NV config (nvconfig.enc, carrier/region NV incl.
+# IMS) and this phone's RF/EFS NV backups from TA to the modem when they differ. Stock runs it every
+# boot; without it a modem whose firmware or EFS changed keeps stale NV until stock boots once.
+vendor/bin/nv_updater
+vendor/etc/init/nv_updater.rc
 
 # WLAN
 vendor/etc/wifi/WCNSS_qcom_cfg.ini

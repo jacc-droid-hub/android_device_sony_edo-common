@@ -1,0 +1,23 @@
+# Sony's nv_updater (from stock 58.0.A.28.51, rules modelled on stock's odm policy): restores the
+# modem's NV config from the firmware and TA over diag at boot.
+type nv_updater, domain;
+type nv_updater_exec, exec_type, vendor_file_type, file_type;
+type nvconfig_file, file_type, data_file_type;
+
+init_daemon_domain(nv_updater)
+
+# TA through tad
+unix_socket_connect(nv_updater, tad, tad)
+
+# Writes NV to the modem over diag
+allow nv_updater diag_device:chr_file rw_file_perms;
+
+# /vendor/firmware_mnt/image/nvconfig/{nvconfig,passkey}.enc
+r_dir_file(nv_updater, firmware_file)
+
+# /data/vendor/misc/nvconfig (made by its init script)
+allow nv_updater vendor_data_file:dir search;
+allow nv_updater nvconfig_file:dir create_dir_perms;
+allow nv_updater nvconfig_file:file create_file_perms;
+
+get_prop(nv_updater, vendor_somc_productname_prop)
