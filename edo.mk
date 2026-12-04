@@ -32,6 +32,10 @@ PRODUCT_USE_PRODUCT_VNDK_OVERRIDE := true
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt
 
+# MBN SHA-1 -> profile path, for XperiaParts' modem status (the RIL reports profiles by hash)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/modem/mcfg_sw_ids.txt:$(TARGET_COPY_OUT_VENDOR)/etc/xperiaparts/mcfg_sw_ids.txt
+
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay \

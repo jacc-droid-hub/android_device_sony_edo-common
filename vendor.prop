@@ -236,3 +236,4 @@ ro.vendor.xperiaparts.stamina.on=stamina_enable,1
 ro.vendor.xperiaparts.stamina.off=stamina_enable,0
 # Modem status only: Qualcomm's RIL picks the MCFG profile from the SIM (no Sony switcher)
 ro.vendor.xperiaparts.modem=qcom
+ro.vendor.xperiaparts.modem.ids=/vendor/etc/xperiaparts/mcfg_sw_ids.txt
