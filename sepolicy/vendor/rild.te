@@ -2,4 +2,6 @@ allow rild somc_hw_radio_hwservice:hwservice_manager { add find };
 allow rild hal_secd_hwservice:hwservice_manager { find };
 
 allow rild hal_secd_default:binder { call transfer };
-allow rild tad_socket:dir { write };
+# Sony's RIL reads TA through tad (as on tama and nile). The old rule named the socket's class
+# wrongly (dir), so the connection was denied on every boot.
+unix_socket_connect(rild, tad, tad)
