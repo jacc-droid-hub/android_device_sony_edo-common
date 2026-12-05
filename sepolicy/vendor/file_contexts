@@ -89,3 +89,6 @@
 # Sony nv_updater
 /(vendor|system/vendor)/bin/nv_updater                              u:object_r:nv_updater_exec:s0
 /data/vendor/misc/nvconfig(/.*)?                                    u:object_r:nvconfig_file:s0
+
+# LTALabel mount point
+/lta-label                                                      u:object_r:rootfs:s0

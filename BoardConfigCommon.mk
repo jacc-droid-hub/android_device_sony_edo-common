@@ -201,6 +201,11 @@ BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_INCLUDE_RECOVERY_DTBO := true
 BOARD_USES_RECOVERY_AS_BOOT := false
 TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/rootdir/etc/fstab.qcom
+
+# Init: exact variant from /lta-label (ro.sony.variant, "<name> (<variant>)" as the model)
+BOARD_ROOT_EXTRA_FOLDERS += lta-label
+TARGET_INIT_VENDOR_LIB := //$(COMMON_PATH):libinit_edo
+TARGET_RECOVERY_DEVICE_MODULES := libinit_edo
 TARGET_RECOVERY_PIXEL_FORMAT := "BGRA_8888"
 TARGET_USERIMAGES_USE_EXT4 := true
 TARGET_USERIMAGES_USE_F2FS := true
