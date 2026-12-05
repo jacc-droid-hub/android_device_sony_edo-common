@@ -2097,3 +2097,9 @@ vendor/etc/wifi/wpa_supplicant_overlay.conf
 # SIM control
 odm/bin/sony_ext_uim_ctrl
 odm/etc/init/sony_ext_uim_ctrl.rc
+
+# Battery aging (Sony charge_service): picks the FG profile as the battery ages; XperiaParts'
+# charge profile stops it while a profile is forced. From stock XQ-AS62 58.0.A.28.51 (not in the blob base).
+# Its IDD logging goes to the libidd stub.
+vendor/bin/charge_service
+vendor/lib64/libprotobuf-c-idd.so

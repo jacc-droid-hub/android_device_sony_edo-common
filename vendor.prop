@@ -237,3 +237,6 @@ ro.vendor.xperiaparts.stamina.off=stamina_enable,0
 # Modem status only: Qualcomm's RIL picks the MCFG profile from the SIM (no Sony switcher)
 ro.vendor.xperiaparts.modem=qcom
 ro.vendor.xperiaparts.modem.ids=/vendor/etc/xperiaparts/mcfg_sw_ids.txt
+
+# XperiaParts charge profile: Sony LRC charge limit (lrc_socmax/min are on battery_ext)
+ro.vendor.xperiaparts.lrc.dir=/sys/class/power_supply/battery_ext
