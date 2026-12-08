@@ -155,6 +155,11 @@ TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/config.fs
 
 # HIDL
 DEVICE_MANIFEST_FILE := $(COMMON_PATH)/manifest.xml
+ifeq ($(TARGET_USES_LDO_VIBRATOR),true)
+DEVICE_MANIFEST_FILE += $(COMMON_PATH)/vibrator/manifest_ldo.xml
+else
+DEVICE_MANIFEST_FILE += $(COMMON_PATH)/vibrator/manifest_qti.xml
+endif
 DEVICE_MATRIX_FILE := $(COMMON_PATH)/compatibility_matrix.xml
 
 # Metadata

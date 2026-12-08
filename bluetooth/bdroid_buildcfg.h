@@ -34,6 +34,10 @@ static inline const char* getBTDefaultName()
         return "Xperia 1 II";
     }
 
+    if (!strcmp("pdx204", device)) {
+        return "Xperia PRO";
+    }
+
     if (!strcmp("pdx206", device)) {
         return "Xperia 5 II";
     }

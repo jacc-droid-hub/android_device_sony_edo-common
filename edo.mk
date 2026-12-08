@@ -474,9 +474,16 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     vndservicemanager
 
-# Vibrator
+# Vibrator: QTI haptics (LRA), or the Xperia PRO's GPIO/LDO motor through the LED class
+ifeq ($(TARGET_USES_LDO_VIBRATOR),true)
+PRODUCT_PACKAGES += \
+    android.hardware.vibrator@1.0-impl \
+    android.hardware.vibrator@1.0-service \
+    vibrator.default
+else
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.vibrator@1.2-service
+endif
 
 # WiFi
 PRODUCT_PACKAGES += \

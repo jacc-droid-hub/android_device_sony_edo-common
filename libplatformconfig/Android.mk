@@ -6,7 +6,7 @@
 # vidc_enc_quality_boost_enable and vidc_dec_output_rate are missing), which
 # crashes media.codec. Configstore support is left out: nothing here uses it.
 
-ifneq ($(filter pdx203 pdx206,$(TARGET_DEVICE)),)
+ifneq ($(filter pdx203 pdx204 pdx206,$(TARGET_DEVICE)),)
 
 LOCAL_PATH := hardware/qcom-caf/sm8250/media/libplatformconfig
 

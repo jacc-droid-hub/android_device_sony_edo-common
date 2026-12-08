@@ -26,7 +26,7 @@ source "${HELPER}"
 setup_vendor "${DEVICE_COMMON}" "${VENDOR}" "${LINEAGE_ROOT}" true
 
 # Warning headers and guards
-write_headers "pdx203 pdx206"
+write_headers "pdx203 pdx204 pdx206"
 
 # The standard common blobs
 write_makefiles "${MY_DIR}/proprietary-files.txt" true
