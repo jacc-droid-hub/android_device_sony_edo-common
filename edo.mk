@@ -39,7 +39,8 @@ PRODUCT_COPY_FILES += \
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay \
-    $(LOCAL_PATH)/overlay-lineage
+    $(LOCAL_PATH)/overlay-lineage \
+    device/sony/common/overlay-lineage
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -197,7 +198,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     SemcCameraUI
 
-# No-op libidd for blobs that link Sony's IDD client (see libidd/idd.c)
+# No-op libidd for blobs that link Sony's IDD client (device/sony/common/libidd)
 PRODUCT_PACKAGES += \
     libidd
 
@@ -435,7 +436,8 @@ PRODUCT_PACKAGES += \
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH)
+    $(LOCAL_PATH) \
+    device/sony/common
 
 # Telephony
 PRODUCT_PACKAGES += \

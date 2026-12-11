@@ -1,4 +1,3 @@
-type cust_system_prop, property_type;
 type demo_prop, property_type;
 type display_always_on_prop, property_type;
 type hal_somc_charger_prop, property_type;
