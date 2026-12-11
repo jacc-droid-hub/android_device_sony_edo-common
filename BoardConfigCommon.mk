@@ -121,11 +121,11 @@ USE_DEVICE_SPECIFIC_CAMERA := true
 TARGET_USES_QTI_CAMERA_DEVICE := true
 TARGET_USES_MEDIA_EXTENSIONS := true
 
-# Dex
+# Dex: precompile everything, eng builds too, as on every Sony tree (faster first boot and app
+# start; yoshino's stock camera also crashes when it runs JIT/interpreted)
 ifeq ($(HOST_OS),linux)
-  ifneq ($(TARGET_BUILD_VARIANT),eng)
-    WITH_DEXPREOPT ?= true
-  endif
+  WITH_DEXPREOPT_BOOT_IMG_AND_SYSTEM_SERVER_ONLY := false
+  WITH_DEXPREOPT := true
 endif
 
 # Display
