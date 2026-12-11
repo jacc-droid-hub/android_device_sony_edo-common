@@ -332,6 +332,11 @@ PRODUCT_PACKAGES += \
     libipanat \
     liboffloadhal
 
+# Input: the 1 II's stock layout. pdx206 (ASSIST) and pdx204 (FUNCTION) install their own
+# before inheriting edo.mk (the first PRODUCT_COPY_FILES entry for a path wins).
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/keylayout/gpio-keys.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/gpio-keys.kl
+
 # Keymaster
 PRODUCT_PACKAGES += \
     android.hardware.keymaster@4.0
