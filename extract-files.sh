@@ -55,10 +55,30 @@ if [ -z "${SRC}" ]; then
     SRC="adb"
 fi
 
+# Bytes of the file at an offset, as lowercase hex
+function hex_at() {
+    od -An -tx1 -v -j "$(( $2 ))" -N "$(( ${#3} / 2 ))" "$1" | tr -d ' \n'
+}
+
+# Raise the flashlight from Sony's 15 mA to 75 mA per LED (150 mA for both):
+# CameraFlashLed::turnOnTorch loads a fixed 15 for the default torch level and
+# writes it to both LEDs. Load 75 instead. Patches nothing unless the bytes match.
+function torch_150ma() {
+    local file="$1"
+    if [ "$(hex_at "$file" 0x103aa0 e80f0032)" != "e80f0032" ]; then
+        echo "${file##*/}: not the expected libcammw, flashlight left at 15 mA" >&2
+        return 0
+    fi
+    printf '\x68\x09\x80\x52' | dd of="$file" bs=1 seek="$(( 0x103aa0 ))" conv=notrunc status=none
+}
+
 function blob_fixup() {
     case "${1}" in
     system/lib64/libwfdnative.so | vendor/lib64/libvpplibrary.so | vendor/lib64/libswiqisettinghelper.so | /vendor/lib64/vendor.somc.hardware.swiqi@1.0-impl.so)
         sed -i "s/android.hidl.base@1.0.so/libhidlbase.so\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00/" "${2}"
+        ;;
+    vendor/lib64/libcammw.so)
+        torch_150ma "${2}"
         ;;
     esac
 }
