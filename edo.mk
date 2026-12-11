@@ -508,5 +508,12 @@ PRODUCT_BOOT_JARS += \
 # XperiaParts (hardware/sony/XperiaParts); nodes are declared in vendor.prop
 $(call inherit-product, hardware/sony/XperiaParts/xperiaparts.mk)
 
+# XperiaParts charge profile: FG aging profiles 0 (4400 mV) .. 5 (4200 mV)
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.vendor.xperiaparts.aging.node=/sys/class/power_supply/bms/batt_aging_level \
+    ro.vendor.xperiaparts.aging.min=5 \
+    ro.vendor.xperiaparts.aging.max_mv=4400 \
+    ro.vendor.xperiaparts.aging.min_mv=4200
+
 PRODUCT_BUILD_SUPER_PARTITION := false
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
