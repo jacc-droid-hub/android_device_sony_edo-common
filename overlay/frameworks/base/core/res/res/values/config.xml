@@ -259,7 +259,7 @@
     <integer name="config_shutdownBatteryTemperature">600</integer>
 
     <!-- Operating volatage for bluetooth controller. 0 by default-->
-    <integer name="config_bluetooth_operating_voltage_mv">3300</integer>
+    <integer name="config_bluetooth_operating_voltage_mv">3700</integer>
 
     <!-- Vibrator pattern for feedback about a long screen/key press -->
     <integer-array name="config_longPressVibePattern">
@@ -409,63 +409,17 @@
         <item>255</item>
     </integer-array>
 
-    <array name="config_screenBrightnessNits">
-        <item>0.0</item>
-        <item>5.0</item>
-        <item>37.8</item>
-        <item>72.93</item>
-        <item>108.07</item>
-        <item>143.21</item>
-        <item>178.35</item>
-        <item>213.48</item>
-        <item>248.62</item>
-        <item>283.76</item>
-        <item>318.9</item>
-        <item>354.04</item>
-        <item>389.17</item>
-        <item>424.31</item>
-        <item>459.45</item>
-        <item>494.59</item>
-        <item>529.72</item>
-        <item>564.86</item>
-        <item>600.0</item>
-    </array>
-
-    <integer-array name="config_autoBrightnessDisplayValuesNits">
-        <item>2</item>
-        <item>2</item>
-        <item>7</item>
-        <item>13</item>
-        <item>27</item>
-        <item>37</item>
-        <item>43</item>
-        <item>97</item>
-        <item>113</item>
-        <item>133</item>
-        <item>143</item>
-        <item>157</item>
-        <item>200</item>
-        <item>343</item>
-        <item>487</item>
-        <item>600</item>
-        <item>720</item>
-        <item>807</item>
-        <item>850</item>
-    </integer-array>
-
     <!-- Screen brightness used to dim the screen when the user activity
          timeout expires.  May be less than the minimum allowed brightness setting
          that can be set by the user. -->
     <integer name="config_screenBrightnessDim">10</integer>
 
-    <!-- Default screen brightness setting.
-         Must be in the range specified by minimum and maximum. -->
     <!-- 22 = 50% on the brightness slider (matches def_screen_brightness) -->
     <integer name="config_screenBrightnessSettingDefault">22</integer>
 
     <!-- Minimum screen brightness setting allowed by the power manager.
          The user is forbidden from setting the brightness below this level.
-         Might be funny on pdx203 where it may need 2, might need to be removed from common.-->
+         Stock is 1 on all three edo phones. -->
     <integer name="config_screenBrightnessSettingMinimum">1</integer>
 
     <!-- Is the notification LED intrusive? Used to decide if there should be a disable option -->
@@ -487,7 +441,7 @@
          some range of adjustment to dim the screen further than usual in very
          dark rooms. The contents of the screen must still be clearly visible
          in darkness (although they may not be visible in a bright room). -->
-    <integer name="config_screenBrightnessDark">2</integer>
+    <integer name="config_screenBrightnessDark">1</integer>
 
     <integer-array name="config_availableColorModes">
         <item>0</item>
@@ -503,4 +457,52 @@
 
     <!-- Flag indicating which package name can access the persistent data partition -->
     <string name="config_persistentDataPackageName">com.google.android.gms</string>
+
+    <!-- Brightness: stock XQ-AS62 58.0.A.28.51 (same on XQ-AT51/XQ-AQ62) values -->
+    <array name="config_screenBrightnessNits">
+        <item>0</item>
+        <item>2</item>
+        <item>20.63</item>
+        <item>40.59</item>
+        <item>60.55</item>
+        <item>80.51</item>
+        <item>100.47</item>
+        <item>120.43</item>
+        <item>140.39</item>
+        <item>160.35</item>
+        <item>180.31</item>
+        <item>200.28</item>
+        <item>220.24</item>
+        <item>240.2</item>
+        <item>260.16</item>
+        <item>280.12</item>
+        <item>300.08</item>
+        <item>320.04</item>
+        <item>340</item>
+    </array>
+    <integer-array name="config_autoBrightnessDisplayValuesNits">
+        <item>5</item>
+        <item>5</item>
+        <item>6</item>
+        <item>12</item>
+        <item>24</item>
+        <item>33</item>
+        <item>39</item>
+        <item>87</item>
+        <item>102</item>
+        <item>120</item>
+        <item>129</item>
+        <item>141</item>
+        <item>180</item>
+        <item>309</item>
+        <item>438</item>
+        <item>540</item>
+        <item>648</item>
+        <item>726</item>
+        <item>765</item>
+    </integer-array>
+    <integer name="config_autoBrightnessBrighteningLightDebounce">2000</integer>
+
+    <!-- Stock value: the display blanks itself when leaving doze -->
+    <bool name="config_displayBlanksAfterDoze">true</bool>
 </resources>

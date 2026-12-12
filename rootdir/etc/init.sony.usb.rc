@@ -57,13 +57,13 @@ on property:sys.usb.config=none && property:sys.usb.configfs=1
 #     midi                  c
 #     midi,adb              d
 #
-# For this product, the SUFFIX is allocated as:   "20D"
+# The SUFFIX comes from ro.vendor.usb.pid_suffix (pdx203/pdx206 "20D", pdx204 "20F")
 #
 
 #----------------------------------------------------------
 # USB Mode : mtp
 # VID      : 0x0fce
-# PID      : 0x020d
+# PID      : 0x0<SUFFIX>
 #----------------------------------------------------------
 on property:sys.usb.config=mtp
     setprop sys.usb.config usr_mode,mtp
@@ -80,7 +80,7 @@ on property:sys.usb.config=usr_mode,mtp && property:sys.usb.configfs=1
     rm /config/usb_gadget/g1/configs/b.1/f8
     rm /config/usb_gadget/g1/configs/b.1/f9
     write /config/usb_gadget/g1/idVendor 0x0fce
-    write /config/usb_gadget/g1/idProduct 0x020d
+    write /config/usb_gadget/g1/idProduct 0x0${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/mtp.gs0 /config/usb_gadget/g1/configs/b.1/f1
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     setprop sys.usb.state mtp
@@ -91,7 +91,7 @@ on property:init.svc.adbd=stopped
 #----------------------------------------------------------
 # USB Mode : adb
 # VID      : 0x0fce
-# PID      : 0x320d
+# PID      : 0x3<SUFFIX>
 #----------------------------------------------------------
 on property:sys.usb.config=adb
     setprop sys.usb.config usr_mode,adb
@@ -111,7 +111,7 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=usr_mode,adb && prope
     rm /config/usb_gadget/g1/configs/b.1/f8
     rm /config/usb_gadget/g1/configs/b.1/f9
     write /config/usb_gadget/g1/idVendor 0x0fce
-    write /config/usb_gadget/g1/idProduct 0x320d
+    write /config/usb_gadget/g1/idProduct 0x3${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     setprop sys.usb.state adb
@@ -119,7 +119,7 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=usr_mode,adb && prope
 #----------------------------------------------------------
 # USB Mode : mtp,cdrom
 # VID      : 0x0fce
-# PID      : 0x420d
+# PID      : 0x4<SUFFIX>
 #----------------------------------------------------------
 on property:sys.usb.config=mtp,cdrom && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "mtp_cdrom"
@@ -133,7 +133,7 @@ on property:sys.usb.config=mtp,cdrom && property:sys.usb.configfs=1
     rm /config/usb_gadget/g1/configs/b.1/f8
     rm /config/usb_gadget/g1/configs/b.1/f9
     write /config/usb_gadget/g1/idVendor 0x0fce
-    write /config/usb_gadget/g1/idProduct 0x420d
+    write /config/usb_gadget/g1/idProduct 0x4${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/mtp.gs0 /config/usb_gadget/g1/configs/b.1/f1
     symlink /config/usb_gadget/g1/functions/mass_storage.0 /config/usb_gadget/g1/configs/b.1/f2
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
@@ -144,7 +144,7 @@ on property:sys.usb.config=mtp,cdrom && property:sys.usb.configfs=1
 #----------------------------------------------------------
 # USB Mode : mtp,cdrom,adb
 # VID      : 0x0fce
-# PID      : 0x420d
+# PID      : 0x4<SUFFIX>
 #----------------------------------------------------------
 on property:sys.usb.config=mtp,cdrom,adb && property:sys.usb.configfs=1
     write /config/usb_gadget/g1/configs/b.1/strings/0x409/configuration "mtp_cdrom"
@@ -158,7 +158,7 @@ on property:sys.usb.config=mtp,cdrom,adb && property:sys.usb.configfs=1
     rm /config/usb_gadget/g1/configs/b.1/f8
     rm /config/usb_gadget/g1/configs/b.1/f9
     write /config/usb_gadget/g1/idVendor 0x0fce
-    write /config/usb_gadget/g1/idProduct 0x420d
+    write /config/usb_gadget/g1/idProduct 0x4${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/mtp.gs0 /config/usb_gadget/g1/configs/b.1/f1
     symlink /config/usb_gadget/g1/functions/mass_storage.0 /config/usb_gadget/g1/configs/b.1/f2
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
@@ -169,7 +169,7 @@ on property:sys.usb.config=mtp,cdrom,adb && property:sys.usb.configfs=1
 #----------------------------------------------------------
 # USB Mode : mtp,adb
 # VID      : 0x0fce
-# PID      : 0x520d
+# PID      : 0x5<SUFFIX>
 #----------------------------------------------------------
 on property:sys.usb.config=mtp,adb
     setprop sys.usb.config usr_mode,mtp,adb
@@ -189,7 +189,7 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=usr_mode,mtp,adb && p
     rm /config/usb_gadget/g1/configs/b.1/f8
     rm /config/usb_gadget/g1/configs/b.1/f9
     write /config/usb_gadget/g1/idVendor 0x0fce
-    write /config/usb_gadget/g1/idProduct 0x520d
+    write /config/usb_gadget/g1/idProduct 0x5${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/mtp.gs0 /config/usb_gadget/g1/configs/b.1/f1
     symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
@@ -198,7 +198,7 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=usr_mode,mtp,adb && p
 #----------------------------------------------------------
 # USB Mode : rndis
 # VID      : 0x0fce
-# PID      : 0x720d
+# PID      : 0x7<SUFFIX>
 #----------------------------------------------------------
 on property:sys.usb.config=rndis
     setprop sys.usb.config usr_mode,rndis
@@ -215,7 +215,7 @@ on property:sys.usb.config=usr_mode,rndis && property:sys.usb.configfs=1
     rm /config/usb_gadget/g1/configs/b.1/f8
     rm /config/usb_gadget/g1/configs/b.1/f9
     write /config/usb_gadget/g1/idVendor 0x0fce
-    write /config/usb_gadget/g1/idProduct 0x720d
+    write /config/usb_gadget/g1/idProduct 0x7${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/gsi.rndis /config/usb_gadget/g1/configs/b.1/f1
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     setprop sys.usb.state rndis
@@ -223,7 +223,7 @@ on property:sys.usb.config=usr_mode,rndis && property:sys.usb.configfs=1
 #----------------------------------------------------------
 # USB Mode : rndis,adb
 # VID      : 0x0fce
-# PID      : 0x820d
+# PID      : 0x8<SUFFIX>
 #----------------------------------------------------------
 on property:sys.usb.config=rndis,adb
     setprop sys.usb.config usr_mode,rndis,adb
@@ -243,7 +243,7 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=usr_mode,rndis,adb &&
     rm /config/usb_gadget/g1/configs/b.1/f8
     rm /config/usb_gadget/g1/configs/b.1/f9
     write /config/usb_gadget/g1/idVendor 0x0fce
-    write /config/usb_gadget/g1/idProduct 0x820d
+    write /config/usb_gadget/g1/idProduct 0x8${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/gsi.rndis /config/usb_gadget/g1/configs/b.1/f1
     symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
@@ -252,7 +252,7 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=usr_mode,rndis,adb &&
 #----------------------------------------------------------
 # USB Mode : ptp
 # VID      : 0x0fce
-# PID      : 0xa20d
+# PID      : 0xa<SUFFIX>
 # PTP mode is only supported after GSI swap on SOMC phones.
 #----------------------------------------------------------
 on property:sys.usb.config=ptp
@@ -270,7 +270,7 @@ on property:sys.usb.config=usr_mode,ptp && property:sys.usb.configfs=1
     rm /config/usb_gadget/g1/configs/b.1/f8
     rm /config/usb_gadget/g1/configs/b.1/f9
     write /config/usb_gadget/g1/idVendor 0x0fce
-    write /config/usb_gadget/g1/idProduct 0xa20d
+    write /config/usb_gadget/g1/idProduct 0xa${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/ptp.gs1 /config/usb_gadget/g1/configs/b.1/f1
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     setprop sys.usb.state ptp
@@ -278,7 +278,7 @@ on property:sys.usb.config=usr_mode,ptp && property:sys.usb.configfs=1
 #----------------------------------------------------------
 # USB Mode : ptp,adb
 # VID      : 0x0fce
-# PID      : 0xb20d
+# PID      : 0xb<SUFFIX>
 # PTP mode is only supported after GSI swap on SOMC phones.
 #----------------------------------------------------------
 on property:sys.usb.config=ptp,adb
@@ -299,7 +299,7 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=usr_mode,ptp,adb && p
     rm /config/usb_gadget/g1/configs/b.1/f8
     rm /config/usb_gadget/g1/configs/b.1/f9
     write /config/usb_gadget/g1/idVendor 0x0fce
-    write /config/usb_gadget/g1/idProduct 0xb20d
+    write /config/usb_gadget/g1/idProduct 0xb${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/ptp.gs1 /config/usb_gadget/g1/configs/b.1/f1
     symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
@@ -308,7 +308,7 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=usr_mode,ptp,adb && p
 #----------------------------------------------------------
 # USB Mode : midi
 # VID      : 0x0fce
-# PID      : 0xc20d
+# PID      : 0xc<SUFFIX>
 #----------------------------------------------------------
 on property:sys.usb.config=midi
     setprop sys.usb.config usr_mode,midi
@@ -325,7 +325,7 @@ on property:sys.usb.config=usr_mode,midi && property:sys.usb.configfs=1
     rm /config/usb_gadget/g1/configs/b.1/f8
     rm /config/usb_gadget/g1/configs/b.1/f9
     write /config/usb_gadget/g1/idVendor 0x0fce
-    write /config/usb_gadget/g1/idProduct 0xc20d
+    write /config/usb_gadget/g1/idProduct 0xc${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/midi.gs5 /config/usb_gadget/g1/configs/b.1/f1
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
     setprop sys.usb.state midi
@@ -333,7 +333,7 @@ on property:sys.usb.config=usr_mode,midi && property:sys.usb.configfs=1
 #----------------------------------------------------------
 # USB Mode : midi,adb
 # VID      : 0x0fce
-# PID      : 0xd20d
+# PID      : 0xd<SUFFIX>
 #----------------------------------------------------------
 on property:sys.usb.config=midi,adb
     setprop sys.usb.config usr_mode,midi,adb
@@ -353,7 +353,7 @@ on property:sys.usb.ffs.ready=1 && property:sys.usb.config=usr_mode,midi,adb && 
     rm /config/usb_gadget/g1/configs/b.1/f8
     rm /config/usb_gadget/g1/configs/b.1/f9
     write /config/usb_gadget/g1/idVendor 0x0fce
-    write /config/usb_gadget/g1/idProduct 0xd20d
+    write /config/usb_gadget/g1/idProduct 0xd${ro.vendor.usb.pid_suffix}
     symlink /config/usb_gadget/g1/functions/midi.gs5 /config/usb_gadget/g1/configs/b.1/f1
     symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f2
     write /config/usb_gadget/g1/UDC ${sys.usb.controller}
