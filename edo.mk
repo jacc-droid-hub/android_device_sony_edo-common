@@ -39,8 +39,7 @@ PRODUCT_COPY_FILES += \
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay \
-    $(LOCAL_PATH)/overlay-lineage \
-    device/sony/common/overlay-lineage
+    $(LOCAL_PATH)/overlay-lineage
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -198,18 +197,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     SemcCameraUI
 
-# No-op libidd for blobs that link Sony's IDD client (device/sony/common/libidd)
-PRODUCT_PACKAGES += \
-    libidd
-
 # Thermal (AOSP passthrough service; loads Sony's thermal.somc.so like stock)
 PRODUCT_PACKAGES += \
     android.hardware.thermal@1.0-impl \
     android.hardware.thermal@1.0-service
-
-# Remove unwanted packages
-PRODUCT_PACKAGES += \
-    RemovePackages
 
 # Common init scripts
 PRODUCT_PACKAGES += \
@@ -436,8 +427,7 @@ PRODUCT_PACKAGES += \
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
-    $(LOCAL_PATH) \
-    device/sony/common
+    $(LOCAL_PATH)
 
 # Telephony
 PRODUCT_PACKAGES += \
@@ -512,8 +502,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_BOOT_JARS += \
     WfdCommon
 
-# XperiaParts (hardware/sony/XperiaParts); nodes are declared in vendor.prop
-$(call inherit-product, hardware/sony/XperiaParts/xperiaparts.mk)
+# XperiaModules (hardware/sony/XperiaModules): XperiaParts, libidd, RemovePackages, call-recording
+# overlay; XperiaParts nodes are declared in vendor.prop
+$(call inherit-product, hardware/sony/XperiaModules/xperiamodules.mk)
 
 # XperiaParts charge profile: FG aging profiles 0 (4400 mV) .. 5 (4200 mV)
 PRODUCT_PROPERTY_OVERRIDES += \
