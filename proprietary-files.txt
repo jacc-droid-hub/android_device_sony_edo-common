@@ -1889,10 +1889,6 @@ vendor/bin/ta_qmi_service
 -vendor/lib64/libta.so
 
 # Time services
--vendor/app/TimeService/TimeService.apk;:timeservice_app_cert
-vendor/bin/time_daemon
-vendor/lib/libtime_genoff.so
-vendor/lib64/libtime_genoff.so
 
 # Trimarea
 vendor/lib64/libintegration.so
