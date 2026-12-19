@@ -1225,7 +1225,6 @@ vendor/firmware/ipa_uc.mdt
 
 # IRQ balance
 vendor/bin/msm_irqbalance
-vendor/etc/msm_irqbalance.conf
 
 # Keymaster
 product/lib64/vendor.qti.hardware.qseecom@1.0.so

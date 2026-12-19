@@ -515,3 +515,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 PRODUCT_BUILD_SUPER_PARTITION := false
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
+
+# msm_irqbalance: stock config plus the display and GPU irqs, which the post_boot script pins
+PRODUCT_COPY_FILES += \
+    device/sony/edo-common/config/irqbalance/msm_irqbalance.conf:$(TARGET_COPY_OUT_VENDOR)/etc/msm_irqbalance.conf
