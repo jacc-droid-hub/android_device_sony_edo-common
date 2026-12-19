@@ -245,3 +245,11 @@ ro.vendor.xperiaparts.modem.ids=/vendor/etc/xperiaparts/mcfg_sw_ids.txt
 
 # XperiaParts charge profile: Sony LRC charge limit (lrc_socmax/min are on battery_ext)
 ro.vendor.xperiaparts.lrc.dir=/sys/class/power_supply/battery_ext
+
+# XperiaParts battery mode: msm_performance caps per core, after yoshino's (msm8998), placed
+# on sm8250's power curve (power_profile.xml, energy per cycle). Cooler: the big cores stop at
+# 1670400 and the prime core at 2073600, the last steps before energy per cycle jumps.
+# Battery saving: small cores at 1344000 (their efficient band), big at 1478400, prime at
+# 1516800.
+ro.vendor.xperiaparts.cpucap.cool=0:4294967295 1:4294967295 2:4294967295 3:4294967295 4:1670400 5:1670400 6:1670400 7:2073600
+ro.vendor.xperiaparts.cpucap.saver=0:1344000 1:1344000 2:1344000 3:1344000 4:1478400 5:1478400 6:1478400 7:1516800
