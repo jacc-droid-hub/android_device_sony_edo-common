@@ -228,6 +228,7 @@ VENDOR_SECURITY_PATCH := 2020-12-01
 include device/qcom/sepolicy/sepolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/vendor
 BOARD_VENDOR_SEPOLICY_DIRS += hardware/sony/XperiaModules/sepolicy/vendor
+BOARD_PLAT_PRIVATE_SEPOLICY_DIR += hardware/sony/XperiaModules/sepolicy/private
 PRODUCT_PRIVATE_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy/private
 
 # Verified Boot
