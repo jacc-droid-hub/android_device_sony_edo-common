@@ -32,6 +32,7 @@
 /(vendor|system/vendor)/bin/hw/vendor\.lineage\.touch@1\.0-service\.sony                                    u:object_r:hal_lineage_touch_default_exec:s0
 
 # Devices
+/dev/socket/illumination                                  u:object_r:illumination_socket:s0
 /dev/socket/tad                                           u:object_r:tad_socket:s0
 /dev/block/platform/soc/1d84000.ufshc/by-name/TA          u:object_r:tad_block_device:s0
 /dev/block/platform/soc/1d84000.ufshc/by-name/appslog     u:object_r:appslog_block_device:s0

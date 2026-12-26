@@ -5,3 +5,5 @@ get_prop(thermal-engine, hwservicemanager_prop)
 
 allow thermal-engine hal_idd_hwservice:hwservice_manager find;
 
+# Screen dimming when hot, handled by our light HAL
+unix_socket_connect(thermal-engine, illumination, hal_light_default)

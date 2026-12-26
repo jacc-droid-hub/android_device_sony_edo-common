@@ -18,9 +18,10 @@ cc_binary {
     relative_install_path: "hw",
     init_rc: ["android.hardware.light@2.0-service.sony_edo.rc"],
     defaults: ["hidl_defaults"],
-    srcs: ["main.cpp", "Light.cpp"],
+    srcs: ["main.cpp", "Light.cpp", "ThermalLimitListener.cpp"],
     shared_libs: [
         "libbase",
+        "libcutils",
         "libhardware",
         "libhidlbase",
         "libhidltransport",
