@@ -53,6 +53,8 @@
 
 # Shell scripts
 /(vendor|system/vendor)/bin/init\.qcom\.msim\.sh        u:object_r:init-qcom-msim-sh_exec:s0
+/(vendor|system/vendor)/bin/init\.sony\.modem\.sh       u:object_r:init-qcom-msim-sh_exec:s0
+/mnt/vendor/persist/xperiaparts(/.*)?                   u:object_r:persist_xperiaparts_file:s0
 
 # Sys files
 /sys/devices/virtual/sec/tsp(/.*)?                              u:object_r:sysfs_tsp:s0

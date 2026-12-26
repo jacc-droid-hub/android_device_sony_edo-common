@@ -32,9 +32,9 @@ PRODUCT_USE_PRODUCT_VNDK_OVERRIDE := true
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt
 
-# MBN SHA-1 -> profile path, for XperiaParts' modem status (the RIL reports profiles by hash)
+# Which modem profile is for which carrier, for XperiaParts
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/modem/mcfg_sw_ids.txt:$(TARGET_COPY_OUT_VENDOR)/etc/xperiaparts/mcfg_sw_ids.txt
+    $(LOCAL_PATH)/configs/modem/modem_carriers.txt:$(TARGET_COPY_OUT_VENDOR)/etc/xperiaparts/modem_carriers.txt
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
@@ -213,6 +213,7 @@ PRODUCT_PACKAGES += \
     init.qcom.early_boot.sh \
     init.qcom.efs.sync.sh \
     init.qcom.msim.sh \
+    init.sony.modem.sh \
     init.qcom.factory.rc \
     init.qcom.post_boot.sh \
     init.qcom.rc \

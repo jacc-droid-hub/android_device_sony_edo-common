@@ -22,3 +22,6 @@ type vendor_sysfs_smb_device, fs_type, sysfs_type;
 
 # LTALabel (mounted at /lta-label, read by init for ro.sony.variant)
 type lta_label, fs_type;
+
+# XperiaParts' dual SIM choice (init.sony.modem.sh)
+type persist_xperiaparts_file, file_type, vendor_persist_type;

@@ -9,7 +9,28 @@ service msim_sh /vendor/bin/init.qcom.msim.sh
     group root
     oneshot
 
+service sony_modem_boot /vendor/bin/init.sony.modem.sh boot
+    user root
+    group root
+    disabled
+    oneshot
+
+service sony_modem_save /vendor/bin/init.sony.modem.sh save
+    user root
+    group root
+    disabled
+    oneshot
+
+# group system: the modem firmware is mounted for system only
+service sony_modem_ids /vendor/bin/init.sony.modem.sh ids
+    user root
+    group root system
+    disabled
+    oneshot
+
 on boot
+    start sony_modem_ids
+
     # Enable smart charging
     write /sys/class/power_supply/battery_ext/smart_charging_activation 1
 
@@ -20,8 +41,19 @@ on early-init
     setprop ro.boot.product.hardware.sku ${vendor.radio.hardware.sku}
 
 on post-fs
+    # Dual SIM turned on in XperiaParts (Japanese phones): makes vendor.radio.hardware.sku ds
+    mkdir /mnt/vendor/persist/xperiaparts 0700 root root
+    exec_start sony_modem_boot
     setprop persist.radio.multisim.config ${vendor.radio.hardware.sku}${vendor.radio.hardware.sku}
     setprop ro.vendor.ltalabel.model ${vendor.radio.ltalabel.model}
+
+on load_persist_props_action
+    # Again now that the value saved in /data has replaced it
+    setprop persist.radio.multisim.config ${vendor.radio.hardware.sku}${vendor.radio.hardware.sku}
+
+on property:sys.xperiaparts.dual_sim=*
+    setprop vendor.xperiaparts.dual_sim ${sys.xperiaparts.dual_sim}
+    start sony_modem_save
 
 on property:ro.vendor.ltalabel.model=XQ-AT42
     setprop persist.vendor.nfc.config_file_name "libnfc-nxp-typef.conf"

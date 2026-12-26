@@ -12,3 +12,10 @@ allow init-qcom-msim-sh ltalabel_block_device:blk_file r_file_perms;
 
 # Allow init-qcom-msim-sh to set vendor_radio_prop
 set_prop(init-qcom-msim-sh, vendor_radio_prop)
+
+# init.sony.modem.sh: publish the modem firmware's config IDs to XperiaParts, keep its dual SIM choice
+r_dir_file(init-qcom-msim-sh, firmware_file)
+allow init-qcom-msim-sh mnt_vendor_file:dir search;
+allow init-qcom-msim-sh persist_xperiaparts_file:dir rw_dir_perms;
+allow init-qcom-msim-sh persist_xperiaparts_file:file create_file_perms;
+set_prop(init-qcom-msim-sh, vendor_xperiaparts_config_prop)
