@@ -1,0 +1,14 @@
+cc_library_shared {
+    name: "libegis_held_finger_shim",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["egis_held_finger_shim.c"],
+    shared_libs: [
+        "libdl",
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

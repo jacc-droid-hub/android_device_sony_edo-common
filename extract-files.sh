@@ -72,6 +72,8 @@ function torch_150ma() {
     printf '\x68\x09\x80\x52' | dd of="$file" bs=1 seek="$(( 0x103aa0 ))" conv=notrunc status=none
 }
 
+PATCHELF="${PATCHELF:-${MY_DIR}/tools/patchelf-0_9}"
+
 function blob_fixup() {
     case "${1}" in
     system/lib64/libwfdnative.so | vendor/lib64/libvpplibrary.so | vendor/lib64/libswiqisettinghelper.so | /vendor/lib64/vendor.somc.hardware.swiqi@1.0-impl.so)
@@ -79,6 +81,11 @@ function blob_fixup() {
         ;;
     vendor/lib64/libcammw.so)
         torch_150ma "${2}"
+        ;;
+    vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service-rbs)
+        # Read a finger that is already on the power key (hardware/egis-shim)
+        grep -q libegis_held_finger_shim.so "${2}" ||
+            "${PATCHELF}" --add-needed libegis_held_finger_shim.so "${2}"
         ;;
     esac
 }

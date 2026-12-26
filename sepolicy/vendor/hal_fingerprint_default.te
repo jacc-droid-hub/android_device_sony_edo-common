@@ -28,3 +28,6 @@ allow hal_fingerprint_default sysfs_battery_supply:dir { search };
 allow hal_fingerprint_default tad_socket:sock_file write;
 
 allow hal_fingerprint_default tad:unix_stream_socket { connectto };
+
+# libegis_held_finger_shim: is the screen turning on?
+r_dir_file(hal_fingerprint_default, sysfs_graphics)
