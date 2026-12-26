@@ -1096,7 +1096,7 @@ vendor/lib64/vendor.qti.gnss@3.0-service.so
 vendor/lib64/libprotobuf-c-idd.so
 #vendor/lib64/vendor.semc.system.idd@1.0.so
 
-# IMS
+# IMS (lib-imsqimf from XQ-AQ62 58.0.A.24.65: checks the buffer limit on every byte when unpacking VoLTE signalling)
 product/lib/lib-imsvideocodec.so
 product/lib/lib-imsvt.so
 product/lib/lib-imsvtextutils.so
@@ -1140,7 +1140,7 @@ vendor/lib/com.qualcomm.qti.uceservice@2.0.so
 vendor/lib/com.qualcomm.qti.uceservice@2.1.so
 vendor/lib/lib-imscmservice.so
 vendor/lib/lib-imsdpl.so
-vendor/lib/lib-imsqimf.so
+vendor/lib/lib-imsqimf.so|a3bc0c346ac590bbb0da6682db250b2a8a31a4ef
 vendor/lib/lib-imsrcs-v2.so
 vendor/lib/lib-imsrcsbaseimpl.so
 vendor/lib/lib-imsxml.so
@@ -1171,7 +1171,7 @@ vendor/lib64/com.qualcomm.qti.uceservice@2.0.so
 vendor/lib64/com.qualcomm.qti.uceservice@2.1.so
 vendor/lib64/lib-imscmservice.so
 vendor/lib64/lib-imsdpl.so
-vendor/lib64/lib-imsqimf.so
+vendor/lib64/lib-imsqimf.so|bd1e166e126f96d6fdbe4a385c43d451d62e01e8
 vendor/lib64/lib-imsrcs-v2.so
 vendor/lib64/lib-imsrcsbaseimpl.so
 vendor/lib64/lib-imsvtcore.so
