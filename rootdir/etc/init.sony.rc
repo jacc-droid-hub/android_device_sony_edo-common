@@ -62,6 +62,7 @@ on property:ro.vendor.ltalabel.model=XQ-AS42
     setprop persist.vendor.nfc.config_file_name "libnfc-nxp-typef.conf"
 
 on property:ro.vendor.ltalabel.model=JP
+    setprop vendor.xperiaparts.fm_chip 1
     setprop persist.vendor.nfc.config_file_name "libnfc-nxp-typef.conf"
 
 on property:sys.usb.config=adb && property:sys.usb.configfs=1
