@@ -246,6 +246,9 @@ ro.vendor.xperiaparts.modem=qcom
 # XperiaParts charge profile: Sony LRC charge limit (lrc_socmax/min are on battery_ext)
 ro.vendor.xperiaparts.lrc.dir=/sys/class/power_supply/battery_ext
 
+# XperiaParts: fast charging from computers and slow charging (usb_charge_mode in the kernel)
+ro.vendor.xperiaparts.usb_charge.node=/sys/class/power_supply/usb/device/usb_charge_mode
+
 # XperiaParts battery mode: msm_performance caps per core, after yoshino's (msm8998), placed
 # on sm8250's power curve (power_profile.xml, energy per cycle). Cooler: the big cores stop at
 # 1670400 and the prime core at 2073600, the last steps before energy per cycle jumps.
