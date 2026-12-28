@@ -117,7 +117,6 @@ vendor/lib/libHpEqApi.so
 vendor/lib/libOARenderer.so
 vendor/lib/libSForceVSE.so
 vendor/lib/libSNPE.so
-vendor/lib/liba2dpoffload.so
 vendor/lib/libaudiokeymgr.so
 vendor/lib/libaudiosnpewrapper.so
 vendor/lib/libbatterylistener.so
@@ -149,7 +148,6 @@ vendor/lib64/soundfx/libshoebox.so
 vendor/lib64/soundfx/libswdap.so
 vendor/lib64/libHpEqApi.so
 vendor/lib64/libOARenderer.so
-vendor/lib64/liba2dpoffload.so
 vendor/lib64/libSForceVSE.so
 vendor/lib64/libSNPE.so
 vendor/lib64/libaudiokeymgr.so
